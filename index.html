@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<script>
+// Keep the landing URL for the first analytics hit, even after cleaning the address bar.
+const landingUrl = window.location.href;
+(() => {
+  const url = new URL(landingUrl);
+  const parts = url.search.slice(1).split('&');
+  const keep = parts.filter(part => {
+    const key = new URLSearchParams(part).keys().next().value;
+    return !/^utm_/i.test(key);
+  });
+  if (keep.length === parts.length) return;
+  url.search = keep.join('&');
+  history.replaceState(history.state, '', url.href);
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Юрий Яценко — Senior PHP-разработчик</title>
+<script>
+(() => {
+  if (location.hostname !== 'yatsenko.dev') return;
+  const key = 'analytics-disabled';
+  if (location.hash === '#no-analytics') {
+    try {
+      localStorage.setItem(key, '1');
+      history.replaceState(history.state, '', location.pathname + location.search);
+    } catch { /* Skip this visit even if storage is blocked. */ }
+    return;
+  }
+  try {
+    if (localStorage.getItem(key) === '1') return;
+  } catch { return; }
+
+  const id = 115079508;
+  const ym = window.ym = window.ym || function () {
+    (ym.a = ym.a || []).push(arguments);
+  };
+  ym.l = Date.now();
+  ym(id, 'init', {
+    url: landingUrl, referrer: document.referrer,
+    webvisor: false, clickmap: false, accurateTrackBounce: true, trackLinks: true
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+  document.head.append(tag);
+})();
+</script>
+<meta name="description" content="PHP-разработчик с 2016 года. CRM, интеграции с 1С, каталоги и высоконагруженные сервисы. Опыт работы над vc.ru, DTF и eksmo.ru.">
+<meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%23fa5322%22%2F%3E%3Cpath%20d%3D%22M11%2011l9%2011%209-11M20%2022v9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}html{--ink:#1c1c19;--accent:#fa5322;--line:#d7d6cf;--muted:#595a55;scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f8f7f2;font:17px/1.55 "Segoe UI",Arial,sans-serif}main,header,footer{width:min(1120px,88%);margin:auto}header,nav,.brand,.button,.contact,footer,.title,summary,.tools{display:flex;align-items:center}header,.title{justify-content:space-between}header{height:92px;border-bottom:1px solid var(--line)}a{color:inherit;text-decoration:none;transition:color .2s,background .2s}nav{gap:34px;font-size:15px;font-weight:500}.brand{font:bold 23px Arial;letter-spacing:-1.1px;gap:12px}.brand svg{width:37px}.button{justify-content:center;gap:11px;font-size:15px;font-weight:600;line-height:1;height:44px;padding:0 18px;border:1px solid #bbbcb3;border-radius:10px}.button:hover{background:#eae9e1;color:var(--ink)}a:hover{color:#c53a0c}.hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding:44px 0 56px}.hero img{width:100%;display:block}.role,.date,.title span,.tools,footer{font:14px/1.5 Consolas,"Courier New",monospace}.role{display:flex;align-items:center;gap:10px;letter-spacing:.03em}.role:before{content:"";width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 4px #ffe2d4;margin:0 3px}h1,h2,h3,p{margin:0}h1{font:700 clamp(46px,6.6vw,86px)/1.08 Arial;letter-spacing:-.072em;margin:19px 0 22px}h1 span,.brand b{color:var(--accent)}.hero p{font-size:clamp(18px,1.55vw,21px);line-height:1.55;letter-spacing:-.02em;color:#484942;max-width:510px;text-wrap:pretty}.contact{margin-top:32px;gap:26px;flex-wrap:wrap;font-size:16px}.primary{background:var(--ink);color:white;height:52px;border:0;padding:0 22px}.primary:hover{color:white;background:#bf390e}.contact>a+a{border-bottom:1px solid #aaa99f}.title{border-bottom:1.5px solid var(--ink);padding-bottom:21px;align-items:baseline}h2{font:bold clamp(30px,3vw,40px)/1.1 Arial;letter-spacing:-.055em}.title span,.date,footer,.tools{color:var(--muted)}details{border-bottom:1px solid var(--line);padding:0 2px}summary{cursor:pointer;list-style:none;padding:26px 0;gap:19px}summary::-webkit-details-marker{display:none}.icon{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:13px;font:700 23px/1 Arial;letter-spacing:-1.5px;background:#252723;color:white}.icon svg{width:34px;height:34px}details:nth-of-type(2) .icon{background:#f4d0da;color:#202020;font-size:27px}details:nth-of-type(3) .icon{background:#203f86}details:nth-of-type(4) .icon{background:#cceddb;color:#143d34}h3{font-size:23px;letter-spacing:-.04em;line-height:1.2}.sub{color:var(--muted);font-size:15px;margin-top:3px}.date{margin-left:auto;white-space:nowrap}.toggle{display:grid;place-items:center;border:1px solid #c9c9bf;width:34px;height:34px;border-radius:50%;flex:none;font:21px Arial;margin-left:12px}.toggle:before{content:"+"}details[open] .toggle:before{content:"−"}summary:hover .toggle,details[open] .toggle{background:#ffe5d8;border-color:#ffe5d8;color:#bc3509}.copy{margin:0 64px 32px 73px;max-width:750px;color:#42433e}.tools{gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13px}.tools span{padding:4px 10px;border-radius:6px;background:#eeede7}footer{justify-content:flex-end;padding:34px 0 50px;flex-wrap:wrap;gap:16px}footer a{color:var(--ink)}@media(max-width:900px){.hero{grid-template-columns:58% 42%}.contact{gap:16px;font-size:14px}.primary{padding:0 15px}.hero p{font-size:18px}.copy{margin-right:0}}@media(max-width:740px){header{height:74px}nav>a:first-child{display:none}.brand{font-size:19px;gap:8px}.brand svg{width:30px}.button{font-size:14px}header .button{padding:0 12px;height:38px;gap:6px}.hero{display:flex;flex-direction:column;align-items:flex-start;padding:44px 0 26px}.hero img{max-width:310px;margin:20px auto 0}.role{font-size:13px}h1{font-size:clamp(38px,11.8vw,72px);margin:15px 0 18px}.hero p{font-size:17px}.contact{margin-top:23px;gap:14px}.primary{height:46px}.title span{font-size:12px}summary{display:grid;grid-template-columns:42px 1fr 30px;gap:5px 13px;padding:21px 0}.icon{grid-row:1/3;width:42px;height:42px;border-radius:10px}.icon svg{width:27px}.date{grid-column:2;margin:0;font-size:12px}.toggle{grid-column:3;grid-row:1/3;margin:0;width:30px;height:30px}.sub{font-size:14px;line-height:1.3}h3{font-size:20px}.copy{margin:0 0 24px;font-size:16px}footer{font-size:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.copy ul{list-style:none;padding:0;margin:18px 0 22px}.copy li{position:relative;padding-left:21px;margin:12px 0}.copy li:before{content:"";position:absolute;top:.64em;left:1px;width:6px;height:6px;border-radius:50%;background:var(--accent)}.copy strong{color:var(--ink);font-weight:600}.copy{max-width:780px}@media print{details>.copy{display:block!important}summary{break-after:avoid}.copy li{break-inside:avoid}.toggle{display:none}}
+</style>
+<body id="top">
+<header><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fa5322"/><path d="M11 11l9 11 9-11M20 22v9" fill="none" stroke="#fff" stroke-width="4"/></svg>yatsenko.dev</a>
+<nav><a href="#work">Опыт и проекты</a><a class="button" download href="resume.pdf">Резюме PDF<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg></a></nav></header>
+<main><section class="hero"><div><div class="role">Senior PHP Backend Developer</div>
+<h1>Юрий Яценко<span>.</span></h1>
+<p>С 2016 года разрабатываю на PHP. Создаю API, связываю CRM с 1С и ускоряю работу сервисов под нагрузкой.</p>
+<div class="sub" style="margin-bottom:16px">Работаю удалённо из России · UTC+3</div>
+<div class="contact"><a class="button primary" href="https://t.me/morrrgan"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><path d="M18.8 2.2Q19.7 2 19.5 3.3L16.4 18q-.2 1.2-1.6.4L8 13.3l7.2-7.1q.5-.6-.3-.2L5.5 12 1 10.5q-1.3-.6.2-1.2Z"/></svg>Написать в Telegram</a><a href="mailto:yury@yatsenko.dev">yury@yatsenko.dev</a></div></div>
+<img src="stack.svg" alt="" width="510" height="430" style="height:auto"></section>
+<section id="work"><div class="title"><h2>Опыт и проекты</h2><span>2016 — 2026</span></div>
+<details open><summary><span class="icon" aria-hidden="true"><svg viewBox="0 0 34 34" fill="#ff6435"><path d="M5 5h25l-4 6H1zm0 9h20l-4 6H1zm0 9h25l-4 6H1z"/></svg></span><div><h3>Е-Технологии</h3><div class="sub">Ведущий PHP-разработчик · CRM для издательских проектов</div></div><span class="date">02.2025 — сейчас</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="copy"><p>Развиваю CRM для управления издательскими проектами на PHP 8 и Laravel 11. Проектирую REST API, пишу автотесты на PHPUnit и провожу код-ревью.</p>
+<ul>
+  <li><strong>Интеграция с 1С.</strong> Реализовал обмен данными о контрагентах между CRM и 1С. Сотрудники создают договоры в 1С прямо из CRM.</li>
+  <li><strong>Синхронизация.</strong> Настроил двусторонний обмен данными с другими сервисами компании через вебхуки и регулярную сверку.</li>
+  <li><strong>Опросы.</strong> Разработал для админ-панели конструктор опросов с разными типами вопросов.</li>
+  <li><strong>Отчётность.</strong> Разработал отчёты по этапам издательских проектов. По истории смены статусов можно сравнить плановые и фактические сроки и увидеть, где возникла задержка.</li>
+  <li><strong>Поиск и доступ.</strong> Реализовал поиск по контрагентам и договорам. Настроил фильтрацию проектов в MongoDB с учётом прав пользователя.</li>
+</ul>
+<div class="tools"><span>PHP 8</span><span>Laravel 11</span><span>REST API</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>PHPUnit</span><span>Docker</span><span>Git</span></div></div></details>
+<details><summary><span class="icon" aria-hidden="true">vc.</span><div><h3>vc.ru и DTF</h3><div class="sub">Senior PHP Backend Developer · Платформа Osnova</div></div><span class="date">05.2021 — 12.2024</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="copy"><p>Развивал Osnova — общую платформу vc.ru, DTF и TJ. Работал с внутренним PHP-фреймворком команды, в котором использовались компоненты Symfony.</p>
+<ul>
+  <li><strong>Рассылки.</strong> Разрабатывал и сопровождал дайджесты. Еженедельные выпуски двух площадок — около 1,9 млн писем, из них 1,2 млн для vc.ru и 700 тыс. для DTF. Ежедневные выпуски — около 300 тыс. писем на обе площадки.</li>
+  <li><strong>Лента и нагрузка.</strong> Ускорил загрузку новостной ленты с помощью курсорной пагинации. Оптимизировал запросы PostgreSQL и настраивал очереди RabbitMQ.</li>
+  <li><strong>Аналитика.</strong> Развернул ClickHouse для хранения и агрегации событий, которые использовались в рекомендациях и отчётах. Разрабатывал и проводил A/B-тесты.</li>
+  <li><strong>Поиск.</strong> Настраивал веса в Elasticsearch, обработку стоп-слов и запросов, набранных в неверной раскладке.</li>
+  <li><strong>Миграция и инциденты.</strong> Участвовал в переходе с PHP 7.3 на 8.2. Разбирал ошибки в Sentry, определял приоритеты исправлений и восстанавливал работу сервисов при сбоях.</li>
+</ul>
+<div class="tools"><span>PHP</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>ClickHouse</span><span>Elasticsearch</span><span>Sentry</span><span>Docker</span><span>Kubernetes</span><span>CI/CD</span></div></div></details>
+<details><summary><span class="icon" aria-hidden="true">Э</span><div><h3>Эксмо-АСТ</h3><div class="sub">PHP-разработчик · Книжный каталог eksmo.ru</div></div><span class="date">03.2018 — 02.2021</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="copy"><p>Развивал книжный каталог издательства на eksmo.ru. Отвечал за доработки на 1С-Битрикс, поиск и фильтрацию книг.</p>
+<ul>
+  <li><strong>Поиск по каталогу.</strong> Перевёл поиск на Sphinx и реализовал фасетные фильтры. Читатели получили возможность подбирать книги сразу по нескольким характеристикам.</li>
+  <li><strong>Производительность.</strong> Внедрил кеширование каталога в Redis и оптимизировал работу сайта под нагрузкой.</li>
+  <li><strong>Разработка.</strong> Писал на PHP модули и компоненты для 1С-Битрикс. Внедрил Docker для локальной разработки, чтобы у всей команды было одинаковое окружение.</li>
+</ul>
+<div class="tools"><span>PHP</span><span>1С-Битрикс</span><span>MySQL</span><span>MongoDB</span><span>Sphinx</span><span>Redis</span><span>Docker</span></div></div></details>
+<details><summary><span class="icon" aria-hidden="true">W</span><div><h3>Вебпрактик</h3><div class="sub">Веб-разработчик · Интернет-магазины на 1С-Битрикс</div></div><span class="date">05.2016 — 09.2017</span><span class="toggle" aria-hidden="true"></span></summary>
+<div class="copy"><p>Разрабатывал интернет-магазины на 1С-Битрикс и поддерживал клиентские сайты на MODX и WordPress.</p>
+<ul>
+  <li><strong>Модули и интеграции.</strong> Писал собственные модули и компоненты на PHP, интегрировал интернет-магазины с 1С и Битрикс24.</li>
+  <li><strong>Каталоги и аналитика.</strong> Настраивал выгрузку товарных каталогов в Google Merchant Center и сбор данных об электронной коммерции в Яндекс Метрике.</li>
+</ul>
+<div class="tools"><span>PHP</span><span>1С-Битрикс</span><span>Битрикс24</span><span>1С</span><span>MODX</span><span>WordPress</span></div></div></details>
+</section></main>
+<footer><a href="#top">Наверх ↑</a></footer></body></html>
